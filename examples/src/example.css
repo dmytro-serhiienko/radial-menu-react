@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap");
+
+:root {
+  --bg-top: #09111f;
+  --bg-bottom: #12182b;
+  --glow-a: rgba(92, 193, 255, 0.28);
+  --glow-b: rgba(255, 118, 178, 0.2);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Sora", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      var(--glow-a) 0,
+      rgba(92, 193, 255, 0) 32%
+    ),
+    radial-gradient(
+      circle at 82% 82%,
+      var(--glow-b) 0,
+      rgba(255, 118, 178, 0) 38%
+    ),
+    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+#container {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#container::before,
+#container::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -1;
+}
+
+#container::before {
+  width: 260px;
+  height: 260px;
+  top: 10%;
+  right: 12%;
+  background: rgba(77, 188, 255, 0.3);
+}
+
+#container::after {
+  width: 300px;
+  height: 300px;
+  bottom: 12%;
+  left: 10%;
+  background: rgba(255, 103, 166, 0.25);
+}
